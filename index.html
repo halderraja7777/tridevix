@@ -2,272 +2,531 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090d1b">
-  <title>TRIDEVIX TECHNOLOGIES | Innovation Beyond Limits</title>
-  <meta name="description" content="TRIDEVIX TECHNOLOGIES creates innovative apps, AI tools and digital software for the future. Explore our products and technology.">
-  <meta name="keywords" content="TRIDEVIX, TRIDEVIX Technologies, apps, software, AI tools, technology">
-  <meta name="author" content="TRIDEVIX TECHNOLOGIES">
-  <meta property="og:title" content="TRIDEVIX TECHNOLOGIES">
-  <meta property="og:description" content="Create. Preserve. Transform. Explore our digital products and applications.">
-  <meta property="og:type" content="website">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09091d">
+<meta name="description" content="TRIDEVIX TECHNOLOGIES — Create. Preserve. Transform. Independent Digital Technology & Software Development Brand.">
+<title>TRIDEVIX TECHNOLOGIES | Create. Preserve. Transform.</title>
 
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: Arial, sans-serif;
-      background: #090d1b;
-      color: #f5f5ff;
-      line-height: 1.6;
-    }
-    header {
-      padding: 20px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #252b42;
-      background: #0b1020;
-    }
-    .brand {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #fff;
-    }
-    .brand span { color: #b69aff; }
-    nav a {
-      color: #d4d6e5;
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 14px;
-    }
-    .hero {
-      text-align: center;
-      padding: 95px 20px 85px;
-      background: radial-gradient(ellipse at top, #25204b 0%, #10152a 45%, #090d1b 78%);
-    }
-    .symbol {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 22px;
-      border: 1px solid #a98bff;
-      border-radius: 24px;
-      display: grid;
-      place-items: center;
-      font-size: 32px;
-      color: #d6c5ff;
-      box-shadow: 0 0 35px #8d6aff35;
-    }
-    .hero h1 {
-      font-size: clamp(34px, 7vw, 62px);
-      letter-spacing: 2px;
-      line-height: 1.15;
-    }
-    .hero h1 span { color: #b69aff; }
-    .hero h2 {
-      font-size: 17px;
-      letter-spacing: 5px;
-      margin-top: 12px;
-      color: #c9c4e8;
-    }
-    .hero p {
-      max-width: 650px;
-      margin: 25px auto;
-      color: #c1c5d8;
-      font-size: 16px;
-    }
-    .tagline {
-      color: #d7c7ff;
-      font-weight: bold;
-      letter-spacing: 2px;
-      margin-top: 28px;
-    }
-    .section {
-      padding: 65px 7%;
-      max-width: 1150px;
-      margin: auto;
-    }
-    .section-title {
-      text-align: center;
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
-    .section-subtitle {
-      text-align: center;
-      color: #aeb4ca;
-      margin-bottom: 35px;
-    }
-    .about {
-      text-align: center;
-      max-width: 780px;
-      margin: auto;
-      color: #c2c7d9;
-    }
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 22px;
-    }
-    .card {
-      background: linear-gradient(145deg, #171e35, #101629);
-      border: 1px solid #303957;
-      border-radius: 18px;
-      padding: 27px;
-      transition: transform .2s, border-color .2s;
-    }
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: #a98bff;
-    }
-    .app-icon {
-      width: 55px;
-      height: 55px;
-      border-radius: 15px;
-      background: #302750;
-      display: grid;
-      place-items: center;
-      font-size: 26px;
-      margin-bottom: 18px;
-    }
-    .card h3 { font-size: 21px; margin-bottom: 10px; }
-    .card p { color: #b8bfd3; font-size: 14px; margin-bottom: 20px; }
-    .button {
-      display: inline-block;
-      text-decoration: none;
-      color: #111020;
-      background: #c2aaff;
-      padding: 11px 20px;
-      border-radius: 9px;
-      font-weight: bold;
-      font-size: 14px;
-    }
-    .button:hover { background: #d8c8ff; }
-    .coming {
-      display: inline-block;
-      color: #c8b6ff;
-      border: 1px solid #7863aa;
-      padding: 7px 13px;
-      border-radius: 20px;
-      font-size: 12px;
-    }
-    .values {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 16px;
-      margin-top: 30px;
-    }
-    .value {
-      padding: 22px;
-      border-radius: 14px;
-      background: #141b30;
-      text-align: center;
-      border: 1px solid #29334e;
-    }
-    .value h3 { color: #c5adff; margin-bottom: 7px; }
-    .value p { color: #b8bfd3; font-size: 13px; }
-    footer {
-      text-align: center;
-      padding: 30px 15px;
-      border-top: 1px solid #252b42;
-      color: #929ab2;
-      font-size: 13px;
-    }
-    footer strong { color: #c7b1ff; }
-    @media(max-width:600px) {
-      header { padding: 17px 5%; }
-      nav a { margin-left: 10px; font-size: 12px; }
-      .brand { font-size: 17px; }
-      .hero { padding: 75px 18px; }
-      .section { padding: 50px 6%; }
-    }
-  </style>
+<style>
+:root{
+  --bg:#080817;
+  --panel:#14142c;
+  --purple:#a36aff;
+  --blue:#20caff;
+  --gold:#ffd477;
+  --white:#f7f3ff;
+  --muted:#bcb6d3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);color:var(--white);
+  line-height:1.7;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+.container{width:min(1120px,90%);margin:auto}
+header{
+  position:sticky;top:0;z-index:20;
+  background:#09091deF;backdrop-filter:blur(15px);
+  border-bottom:1px solid #ffffff18;
+}
+.nav{
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.brand{font-weight:900;font-size:19px;letter-spacing:1px}
+.brand span{color:var(--blue)}
+nav{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
+nav a{font-size:13px;color:var(--muted)}
+nav a:hover{color:var(--gold)}
+#language{
+  background:#17172f;color:white;
+  border:1px solid #65568b;border-radius:8px;padding:8px;
+}
+.hero{
+  min-height:620px;display:grid;place-items:center;
+  text-align:center;position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 18% 20%,#762ecb66,transparent 40%),
+    radial-gradient(ellipse at 85% 70%,#087ac866,transparent 42%),
+    linear-gradient(145deg,#080817,#19102e 55%,#080817);
+}
+.hero:before,.hero:after{
+  content:"";position:absolute;border-radius:50%;
+  pointer-events:none;animation:cosmic 9s ease-in-out infinite alternate;
+}
+.hero:before{
+  width:280px;height:280px;left:-130px;top:10%;
+  border:1px solid #a36aff88;
+  box-shadow:0 0 70px #9d56ff66,inset 0 0 50px #9d56ff33;
+}
+.hero:after{
+  width:330px;height:330px;right:-160px;bottom:-40px;
+  border:1px solid #20caff88;
+  box-shadow:0 0 90px #20caff55,inset 0 0 50px #20caff33;
+  animation-delay:2s;
+}
+@keyframes cosmic{
+  to{transform:translate(35px,-25px) rotate(35deg) scale(1.12)}
+}
+.hero-content{position:relative;z-index:2;padding:80px 0}
+.emblem{
+  width:125px;height:125px;margin:0 auto 28px;
+  border-radius:50%;display:grid;place-items:center;
+  font-size:45px;font-weight:900;color:var(--gold);
+  background:linear-gradient(145deg,#43236d,#102c50);
+  border:2px solid var(--gold);
+  box-shadow:0 0 18px #a36aff,0 0 45px #20caff88,
+    inset 0 0 28px #ffd47766;
+  animation:glow 3s ease-in-out infinite alternate;
+}
+@keyframes glow{
+  to{box-shadow:0 0 35px #a36aff,0 0 75px #20caff88,
+    inset 0 0 35px #ffd47788}
+}
+.hero h1{
+  font-size:clamp(34px,7vw,68px);
+  line-height:1.16;letter-spacing:2px;
+  text-shadow:0 0 25px #a36aff88;
+}
+.hero h1 span{
+  background:linear-gradient(90deg,var(--purple),var(--blue),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.tagline{
+  color:var(--gold);font-weight:bold;
+  letter-spacing:4px;margin:20px 0;font-size:16px;
+}
+.hero p{max-width:680px;margin:0 auto 28px;color:var(--muted)}
+.btn{
+  display:inline-block;padding:12px 25px;border-radius:30px;
+  margin:6px;background:linear-gradient(100deg,#914cff,#168cdb);
+  color:white;font-weight:bold;box-shadow:0 0 20px #744bff55;
+  border:0;cursor:pointer;
+}
+.btn.secondary{
+  background:transparent;border:1px solid var(--gold);
+  color:var(--gold);
+}
+section{padding:78px 0;scroll-margin-top:85px}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title h2{font-size:30px;color:var(--blue)}
+.section-title p{color:var(--muted);margin-top:8px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+.card{
+  padding:25px;border:1px solid #8d76c544;
+  border-radius:18px;
+  background:linear-gradient(145deg,#191934,#101025);
+  box-shadow:0 12px 35px #0005;
+  transition:.3s;
+}
+.card:hover{transform:translateY(-6px);border-color:var(--blue)}
+.card h3{color:var(--gold);margin-bottom:10px}
+.card p{color:var(--muted);font-size:14px}
+.app-icon{
+  width:68px;height:68px;border-radius:17px;
+  display:grid;place-items:center;margin-bottom:15px;
+  background:linear-gradient(135deg,#176d66,#29c5a1);
+  color:white;font-size:24px;font-weight:bold;
+}
+.info{
+  max-width:850px;margin:auto;text-align:center;
+  color:var(--muted);
+}
+.info strong{color:var(--gold)}
+.info p{margin:10px 0}
+.founder{
+  max-width:650px;margin:auto;text-align:center;
+  padding:30px;border-radius:18px;
+  border:1px solid #a36aff55;
+  background:linear-gradient(145deg,#191934,#101025);
+}
+.founder h3{color:var(--gold);font-size:24px}
+.founder p{color:var(--muted)}
+details{
+  padding:17px;margin:12px 0;border-radius:12px;
+  background:var(--panel);border:1px solid #ffffff18;
+}
+summary{cursor:pointer;color:var(--gold);font-weight:bold}
+details p{color:var(--muted);padding-top:12px}
+.contact-card{text-align:center}
+.contact-card a{color:var(--blue);overflow-wrap:anywhere}
+.feedback{
+  max-width:650px;margin:auto;padding:25px;
+  border-radius:18px;background:var(--panel);
+  border:1px solid #ffffff22;
+}
+.feedback label{display:block;margin-top:10px;color:var(--muted)}
+.feedback input,.feedback textarea{
+  width:100%;padding:13px;margin:6px 0;
+  background:#09091d;border:1px solid #51476f;
+  color:white;border-radius:9px;
+}
+.feedback textarea{min-height:120px;resize:vertical}
+.feedback-note{font-size:12px;color:#aaa4c2;margin-top:12px}
+footer{
+  padding:48px 0 22px;background:#060612;
+  border-top:1px solid #ffffff20;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:28px;margin-bottom:30px;
+}
+footer h3{color:var(--gold);margin-bottom:12px}
+footer p,footer a{
+  display:block;color:var(--muted);
+  font-size:14px;margin:5px 0;
+}
+footer a:hover{color:var(--blue)}
+.copyright{
+  text-align:center;border-top:1px solid #ffffff20;
+  padding-top:20px;color:#89849f;font-size:12px;
+}
+@media(max-width:650px){
+  .nav{padding:13px 0}
+  nav{gap:11px}
+  nav a{font-size:12px}
+  .hero{min-height:560px}
+  .tagline{letter-spacing:2px}
+  section{padding:60px 0}
+}
+</style>
 </head>
 
 <body>
-  <header>
-    <div class="brand">TRIDEVIX <span>TECHNOLOGIES</span></div>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home">TRIDEVIX <span>TECHNOLOGIES</span></a>
     <nav>
-      <a href="#about">About</a>
-      <a href="#products">Products</a>
+      <a href="#home" data-en="Home" data-bn="হোম" data-hi="होम">Home</a>
+      <a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে" data-hi="हमारे बारे में">About</a>
+      <a href="#apps" data-en="Applications" data-bn="অ্যাপ্লিকেশন" data-hi="ऐप्लिकेशन">Applications</a>
+      <a href="#founder" data-en="Founder" data-bn="প্রতিষ্ঠাতা" data-hi="संस्थापक">Founder</a>
+      <a href="#contact" data-en="Contact" data-bn="যোগাযোগ" data-hi="संपर्क">Contact</a>
     </nav>
-  </header>
+    <select id="language" aria-label="Choose language">
+      <option value="en">English</option>
+      <option value="bn">বাংলা</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+  </div>
+</header>
 
-  <section class="hero">
-    <div class="symbol">ॐ</div>
-    <h1>TRIDEVIX</h1>
-    <h2>TECHNOLOGIES</h2>
-    <p>
-      Inspired by the timeless philosophy of creation,
-      preservation and transformation. Building useful
-      digital experiences for a smarter future.
-    </p>
+<main>
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="emblem" aria-label="Three-force emblem">Ⅲ</div>
+    <h1>TRIDEVIX<br><span>TECHNOLOGIES</span></h1>
     <div class="tagline">CREATE. PRESERVE. TRANSFORM.</div>
-  </section>
+    <p data-en="An independent digital technology and software development brand building useful, creative and future-focused digital experiences."
+       data-bn="একটি স্বাধীন ডিজিটাল প্রযুক্তি ও সফটওয়্যার ডেভেলপমেন্ট ব্র্যান্ড, যা তৈরি করছে উপযোগী, সৃজনশীল ও ভবিষ্যতমুখী ডিজিটাল অভিজ্ঞতা।"
+       data-hi="एक स्वतंत्र डिजिटल टेक्नोलॉजी और सॉफ्टवेयर डेवलपमेंट ब्रांड, जो उपयोगी, रचनात्मक और भविष्य-केंद्रित डिजिटल अनुभव बनाता है।">
+      An independent digital technology and software development brand building useful, creative and future-focused digital experiences.
+    </p>
+    <a class="btn" href="#apps" data-en="Explore Applications" data-bn="অ্যাপ্লিকেশন দেখুন" data-hi="ऐप्लिकेशन देखें">Explore Applications</a>
+    <a class="btn secondary" href="#about" data-en="Discover Our Vision" data-bn="আমাদের লক্ষ্য জানুন" data-hi="हमारा दृष्टिकोण जानें">Discover Our Vision</a>
+  </div>
+</section>
 
-  <section class="section" id="about">
-    <h2 class="section-title">About TRIDEVIX</h2>
-    <p class="section-subtitle">Technology with vision. Innovation with purpose.</p>
-    <div class="about">
-      TRIDEVIX TECHNOLOGIES is an independent digital
-      technology brand focused on building practical
-      mobile applications, software and innovative tools.
-      Our vision is to make technology useful, accessible
-      and meaningful for everyone.
+<section id="about">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-en="About TRIDEVIX" data-bn="TRIDEVIX সম্পর্কে" data-hi="TRIDEVIX के बारे में">About TRIDEVIX</h2>
+      <p data-en="Technology with imagination. Innovation with purpose."
+         data-bn="কল্পনার সঙ্গে প্রযুক্তি। উদ্দেশ্যের সঙ্গে উদ্ভাবন।"
+         data-hi="कल्पना के साथ तकनीक। उद्देश्य के साथ नवाचार।">
+        Technology with imagination. Innovation with purpose.
+      </p>
     </div>
-    <div class="values">
-      <div class="value">
-        <h3>CREATE</h3>
-        <p>Inspired by the power of creation.</p>
-      </div>
-      <div class="value">
-        <h3>PRESERVE</h3>
-        <p>Focused on reliability and usefulness.</p>
-      </div>
-      <div class="value">
-        <h3>TRANSFORM</h3>
-        <p>Building new possibilities through technology.</p>
-      </div>
+    <div class="info">
+      <p data-en="TRIDEVIX TECHNOLOGIES is an independent digital technology and software development brand established in 2026."
+         data-bn="TRIDEVIX TECHNOLOGIES ২০২৬ সালে প্রতিষ্ঠিত একটি স্বাধীন ডিজিটাল প্রযুক্তি ও সফটওয়্যার ডেভেলপমেন্ট ব্র্যান্ড।"
+         data-hi="TRIDEVIX TECHNOLOGIES वर्ष 2026 में स्थापित एक स्वतंत्र डिजिटल टेक्नोलॉजी और सॉफ्टवेयर डेवलपमेंट ब्रांड है।">
+        TRIDEVIX TECHNOLOGIES is an independent digital technology and software development brand established in 2026.
+      </p>
+      <p data-en="Our vision is to create accessible digital tools and meaningful software experiences through creativity, technology and continuous improvement."
+         data-bn="সৃজনশীলতা, প্রযুক্তি ও ধারাবাহিক উন্নতির মাধ্যমে সহজলভ্য ডিজিটাল টুল এবং অর্থবহ সফটওয়্যার অভিজ্ঞতা তৈরি করাই আমাদের লক্ষ্য।"
+         data-hi="रचनात्मकता, तकनीक और निरंतर सुधार के माध्यम से उपयोगी डिजिटल टूल और सार्थक सॉफ्टवेयर अनुभव बनाना हमारा लक्ष्य है।">
+        Our vision is to create accessible digital tools and meaningful software experiences through creativity, technology and continuous improvement.
+      </p>
+      <p><strong>CREATE. PRESERVE. TRANSFORM.</strong></p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section" id="products">
-    <h2 class="section-title">Our Products</h2>
-    <p class="section-subtitle">Explore our applications and digital tools.</p>
-
-    <div class="products">
-      <div class="card">
-        <div class="app-icon">📸</div>
+<section id="apps">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-en="Our Applications" data-bn="আমাদের অ্যাপ্লিকেশন" data-hi="हमारे ऐप्लिकेशन">Our Applications</h2>
+      <p data-en="Digital tools designed to make everyday tasks easier."
+         data-bn="দৈনন্দিন কাজ সহজ করার জন্য তৈরি ডিজিটাল টুল।"
+         data-hi="रोजमर्रा के काम आसान बनाने के लिए बनाए गए डिजिटल टूल।">
+        Digital tools designed to make everyday tasks easier.
+      </p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="app-icon">SPS</div>
         <h3>SMART PRINT STUDIO</h3>
-        <p>
-          A practical photo and document utility app with
-          passport photo creation, file compression,
-          document layouts and PDF export.
+        <p data-en="A practical photo and document utility app with passport photo tools, ID layouts, image editing and PDF features."
+           data-bn="পাসপোর্ট ফটো, আইডি লেআউট, ছবি সম্পাদনা এবং PDF সুবিধাসহ একটি ব্যবহারিক ফটো ও ডকুমেন্ট অ্যাপ।"
+           data-hi="पासपोर्ट फोटो, आईडी लेआउट, इमेज एडिटिंग और PDF सुविधाओं वाला उपयोगी फोटो और डॉक्यूमेंट ऐप।">
+          A practical photo and document utility app with passport photo tools, ID layouts, image editing and PDF features.
         </p>
-        <a class="button"
-           href="https://smart-print-studio-downloads.halderraja7777.workers.dev/"
-           target="_blank" rel="noopener">
-          VISIT APP WEBSITE
-        </a>
-      </div>
+        <a class="btn" href="https://smart-print-studio-downloads.halderraja7777.workers.dev/" target="_blank" rel="noopener"
+           data-en="Visit Website" data-bn="ওয়েবসাইট দেখুন" data-hi="वेबसाइट देखें">Visit Website</a>
+      </article>
 
-      <div class="card">
-        <div class="app-icon">✦</div>
-        <h3>More Innovations</h3>
-        <p>
-          New applications, AI tools and digital products
-          are planned for the TRIDEVIX ecosystem.
+      <article class="card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#8a3b55,#d94b67)">02</div>
+        <h3 data-en="More Innovations" data-bn="আরও নতুন উদ্ভাবন" data-hi="और नए नवाचार">More Innovations</h3>
+        <p data-en="New digital applications and creative projects are in development."
+           data-bn="নতুন ডিজিটাল অ্যাপ্লিকেশন ও সৃজনশীল প্রকল্প তৈরির কাজ চলছে।"
+           data-hi="नए डिजिटल ऐप्लिकेशन और रचनात्मक प्रोजेक्ट विकसित किए जा रहे हैं।">
+          New digital applications and creative projects are in development.
         </p>
-        <span class="coming">COMING SOON</span>
+        <span class="btn secondary" data-en="Coming Soon" data-bn="শীঘ্রই আসছে" data-hi="जल्द आ रहा है">Coming Soon</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="founder">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-en="Founder & Owner" data-bn="প্রতিষ্ঠাতা ও মালিক" data-hi="संस्थापक और मालिक">Founder & Owner</h2>
+    </div>
+    <div class="founder">
+      <h3>Raja Halder</h3>
+      <p data-en="Founder & Owner — TRIDEVIX TECHNOLOGIES"
+         data-bn="প্রতিষ্ঠাতা ও মালিক — TRIDEVIX TECHNOLOGIES"
+         data-hi="संस्थापक और मालिक — TRIDEVIX TECHNOLOGIES">
+        Founder & Owner — TRIDEVIX TECHNOLOGIES
+      </p>
+      <p data-en="Independent Digital Technology & Software Development Brand"
+         data-bn="স্বাধীন ডিজিটাল প্রযুক্তি ও সফটওয়্যার ডেভেলপমেন্ট ব্র্যান্ড"
+         data-hi="स्वतंत्र डिजिटल टेक्नोलॉजी और सॉफ्टवेयर डेवलपमेंट ब्रांड">
+        Independent Digital Technology & Software Development Brand
+      </p>
+      <p>Nalhati, Birbhum, West Bengal, India – 731243</p>
+      <p data-en="Established: 2026" data-bn="প্রতিষ্ঠিত: ২০২৬" data-hi="स्थापना: 2026">Established: 2026</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-en="Contact Us" data-bn="যোগাযোগ করুন" data-hi="संपर्क करें">Contact Us</h2>
+      <p data-en="For questions, support and business enquiries."
+         data-bn="প্রশ্ন, সহায়তা ও ব্যবসায়িক যোগাযোগের জন্য।"
+         data-hi="प्रश्न, सहायता और व्यावसायिक पूछताछ के लिए।">
+        For questions, support and business enquiries.
+      </p>
+    </div>
+    <div class="grid">
+      <div class="card contact-card">
+        <h3 data-en="Email Support" data-bn="ইমেল সহায়তা" data-hi="ईमेल सहायता">Email Support</h3>
+        <a href="mailto:halderraja7777@gmail.com">halderraja7777@gmail.com</a>
+      </div>
+      <div class="card contact-card">
+        <h3 data-en="Location" data-bn="ঠিকানা" data-hi="स्थान">Location</h3>
+        <p>Nalhati, Birbhum, West Bengal, India – 731243</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer>
-    <strong>TRIDEVIX TECHNOLOGIES</strong>
-    <p>Create. Preserve. Transform.</p>
-    <p>© 2026 TRIDEVIX TECHNOLOGIES. All rights reserved.</p>
-  </footer>
+<section id="faq">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-en="Frequently Asked Questions" data-bn="সাধারণ প্রশ্নোত্তর" data-hi="अक्सर पूछे जाने वाले प्रश्न">Frequently Asked Questions</h2>
+    </div>
+    <details>
+      <summary data-en="What is TRIDEVIX TECHNOLOGIES?" data-bn="TRIDEVIX TECHNOLOGIES কী?" data-hi="TRIDEVIX TECHNOLOGIES क्या है?">What is TRIDEVIX TECHNOLOGIES?</summary>
+      <p data-en="It is an independent digital technology and software development brand."
+         data-bn="এটি একটি স্বাধীন ডিজিটাল প্রযুক্তি ও সফটওয়্যার ডেভেলপমেন্ট ব্র্যান্ড।"
+         data-hi="यह एक स्वतंत्र डिजिटल टेक्नोलॉजी और सॉफ्टवेयर डेवलपमेंट ब्रांड है।">
+        It is an independent digital technology and software development brand.
+      </p>
+    </details>
+    <details>
+      <summary data-en="Where can I find your applications?" data-bn="আপনাদের অ্যাপ কোথায় পাব?" data-hi="आपके ऐप कहाँ मिलेंगे?">Where can I find your applications?</summary>
+      <p data-en="Visit the Applications section on this website to open available app websites."
+         data-bn="উপলব্ধ অ্যাপের ওয়েবসাইট দেখতে এই সাইটের Applications বিভাগে যান।"
+         data-hi="उपलब्ध ऐप की वेबसाइट देखने के लिए इस साइट के Applications सेक्शन में जाएँ।">
+        Visit the Applications section on this website to open available app websites.
+      </p>
+    </details>
+    <details>
+      <summary data-en="How can I contact support?" data-bn="সহায়তার জন্য কীভাবে যোগাযোগ করব?" data-hi="सहायता के लिए कैसे संपर्क करें?">How can I contact support?</summary>
+      <p data-en="Send an email to halderraja7777@gmail.com."
+         data-bn="halderraja7777@gmail.com ঠিকানায় ইমেল পাঠান।"
+         data-hi="halderraja7777@gmail.com पर ईमेल भेजें।">
+        Send an email to halderraja7777@gmail.com.
+      </p>
+    </details>
+  </div>
+</section>
+
+<section id="legal">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-en="Privacy & Legal" data-bn="গোপনীয়তা ও আইনি তথ্য" data-hi="गोपनीयता और कानूनी जानकारी">Privacy & Legal</h2>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <h3 data-en="Privacy Policy" data-bn="গোপনীয়তা নীতি" data-hi="गोपनीयता नीति">Privacy Policy</h3>
+        <p data-en="Information submitted through contact channels may be used to respond to your enquiry. This website may link to third-party services that have their own privacy policies."
+           data-bn="যোগাযোগের মাধ্যমে পাঠানো তথ্য আপনার প্রশ্নের উত্তর দেওয়ার জন্য ব্যবহার করা হতে পারে। এই ওয়েবসাইটে তৃতীয় পক্ষের সেবার লিংক থাকতে পারে, যাদের নিজস্ব গোপনীয়তা নীতি রয়েছে।"
+           data-hi="संपर्क माध्यम से भेजी गई जानकारी का उपयोग आपके प्रश्न का उत्तर देने के लिए किया जा सकता है। इस वेबसाइट पर तीसरे पक्ष की सेवाओं के लिंक हो सकते हैं जिनकी अपनी गोपनीयता नीतियाँ हैं।">
+          Information submitted through contact channels may be used to respond to your enquiry. This website may link to third-party services that have their own privacy policies.
+        </p>
+      </article>
+      <article class="card">
+        <h3 data-en="Terms & Conditions" data-bn="শর্তাবলি" data-hi="नियम और शर्तें">Terms & Conditions</h3>
+        <p data-en="Use this website responsibly. App features, availability and terms may vary. Do not misuse, copy or interfere with the website or its services."
+           data-bn="দায়িত্বশীলভাবে এই ওয়েবসাইট ব্যবহার করুন। অ্যাপের সুবিধা, উপলভ্যতা ও শর্ত পরিবর্তিত হতে পারে। ওয়েবসাইট বা পরিষেবার অপব্যবহার, অননুমোদিত কপি বা কাজে বাধা দেবেন না।"
+           data-hi="इस वेबसाइट का जिम्मेदारी से उपयोग करें। ऐप की सुविधाएँ, उपलब्धता और शर्तें बदल सकती हैं। वेबसाइट या सेवाओं का दुरुपयोग, अनधिकृत कॉपी या हस्तक्षेप न करें।">
+          Use this website responsibly. App features, availability and terms may vary. Do not misuse, copy or interfere with the website or its services.
+        </p>
+      </article>
+      <article class="card">
+        <h3 data-en="Disclaimer" data-bn="দায়বদ্ধতা সংক্রান্ত ঘোষণা" data-hi="अस्वीकरण">Disclaimer</h3>
+        <p data-en="Information is provided for general purposes. We aim for accuracy but do not guarantee uninterrupted availability or error-free content."
+           data-bn="তথ্য সাধারণ ব্যবহারের জন্য দেওয়া হয়েছে। আমরা সঠিক তথ্য দেওয়ার চেষ্টা করি, তবে নিরবচ্ছিন্ন পরিষেবা বা সম্পূর্ণ ত্রুটিমুক্ত বিষয়বস্তুর নিশ্চয়তা দিই না।"
+           data-hi="जानकारी सामान्य उद्देश्यों के लिए दी गई है। हम सटीकता का प्रयास करते हैं, लेकिन निर्बाध उपलब्धता या त्रुटिरहित सामग्री की गारंटी नहीं देते।">
+          Information is provided for general purposes. We aim for accuracy but do not guarantee uninterrupted availability or error-free content.
+        </p>
+      </article>
+      <article class="card">
+        <h3 data-en="Copyright Policy" data-bn="কপিরাইট নীতি" data-hi="कॉपीराइट नीति">Copyright Policy</h3>
+        <p data-en="Website branding, original text and design elements are protected by applicable intellectual property laws. Contact us regarding copyright concerns."
+           data-bn="ওয়েবসাইটের ব্র্যান্ডিং, নিজস্ব লেখা ও ডিজাইন উপাদান প্রযোজ্য মেধাস্বত্ব আইনের অধীনে সুরক্ষিত। কপিরাইট সংক্রান্ত বিষয়ে আমাদের সঙ্গে যোগাযোগ করুন।"
+           data-hi="वेबसाइट की ब्रांडिंग, मूल लेख और डिज़ाइन तत्व लागू बौद्धिक संपदा कानूनों के तहत सुरक्षित हैं। कॉपीराइट संबंधी प्रश्नों के लिए संपर्क करें।">
+          Website branding, original text and design elements are protected by applicable intellectual property laws. Contact us regarding copyright concerns.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="feedback">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-en="Feedback & Suggestions" data-bn="মতামত ও পরামর্শ" data-hi="प्रतिक्रिया और सुझाव">Feedback & Suggestions</h2>
+      <p data-en="We welcome your ideas and suggestions."
+         data-bn="আপনার মতামত ও পরামর্শকে আমরা স্বাগত জানাই।"
+         data-hi="हम आपके विचारों और सुझावों का स्वागत करते हैं।">
+        We welcome your ideas and suggestions.
+      </p>
+    </div>
+    <form class="feedback" id="feedbackForm">
+      <label for="visitorName" data-en="Your Name" data-bn="আপনার নাম" data-hi="आपका नाम">Your Name</label>
+      <input id="visitorName" type="text" required placeholder="Your name">
+      <label for="visitorEmail" data-en="Your Email" data-bn="আপনার ইমেল" data-hi="आपका ईमेल">Your Email</label>
+      <input id="visitorEmail" type="email" required placeholder="Your email">
+      <label for="visitorMessage" data-en="Your Message" data-bn="আপনার বার্তা" data-hi="आपका संदेश">Your Message</label>
+      <textarea id="visitorMessage" required placeholder="Write your feedback..."></textarea>
+      <button class="btn" type="submit" data-en="Prepare Email" data-bn="ইমেল তৈরি করুন" data-hi="ईमेल तैयार करें">Prepare Email</button>
+      <p class="feedback-note" data-en="This form opens your email app with your message prepared. It does not send automatically."
+         data-bn="এই ফর্মটি আপনার বার্তা তৈরি করে ইমেল অ্যাপ খুলবে। এটি নিজে থেকে ইমেল পাঠায় না।"
+         data-hi="यह फ़ॉर्म आपका संदेश तैयार करके ईमेल ऐप खोलेगा। यह अपने आप ईमेल नहीं भेजता।">
+        This form opens your email app with your message prepared. It does not send automatically.
+      </p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>TRIDEVIX TECHNOLOGIES</h3>
+        <p>CREATE. PRESERVE. TRANSFORM.</p>
+        <p data-en="Independent Digital Technology & Software Development Brand"
+           data-bn="স্বাধীন ডিজিটাল প্রযুক্তি ও সফটওয়্যার ডেভেলপমেন্ট ব্র্যান্ড"
+           data-hi="स्वतंत्र डिजिटल टेक्नोलॉजी और सॉफ्टवेयर डेवलपमेंट ब्रांड">
+          Independent Digital Technology & Software Development Brand
+        </p>
+      </div>
+      <div>
+        <h3 data-en="Explore" data-bn="দেখুন" data-hi="एक्सप्लोर करें">Explore</h3>
+        <a href="#about" data-en="About Us" data-bn="আমাদের সম্পর্কে" data-hi="हमारे बारे में">About Us</a>
+        <a href="#apps" data-en="Applications" data-bn="অ্যাপ্লিকেশন" data-hi="ऐप्लिकेशन">Applications</a>
+        <a href="#founder" data-en="Founder" data-bn="প্রতিষ্ঠাতা" data-hi="संस्थापक">Founder</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h3 data-en="Privacy & Legal" data-bn="গোপনীয়তা ও আইনি তথ্য" data-hi="गोपनीयता और कानूनी">Privacy & Legal</h3>
+        <a href="#legal" data-en="Privacy Policy" data-bn="গোপনীয়তা নীতি" data-hi="गोपनीयता नीति">Privacy Policy</a>
+        <a href="#legal" data-en="Terms & Conditions" data-bn="শর্তাবলি" data-hi="नियम और शर्तें">Terms & Conditions</a>
+        <a href="#legal" data-en="Disclaimer" data-bn="দায়বদ্ধতা সংক্রান্ত ঘোষণা" data-hi="अस्वीकरण">Disclaimer</a>
+        <a href="#legal" data-en="Copyright Policy" data-bn="কপিরাইট নীতি" data-hi="कॉपीराइट नीति">Copyright Policy</a>
+      </div>
+      <div>
+        <h3 data-en="Contact & Location" data-bn="যোগাযোগ ও ঠিকানা" data-hi="संपर्क और स्थान">Contact & Location</h3>
+        <a href="mailto:halderraja7777@gmail.com">halderraja7777@gmail.com</a>
+        <p>Nalhati, Birbhum, West Bengal, India – 731243</p>
+        <p>Facebook · Instagram · YouTube</p>
+        <p data-en="Social links coming soon"
+           data-bn="সোশ্যাল মিডিয়া লিংক শীঘ্রই যুক্ত হবে"
+           data-hi="सोशल मीडिया लिंक जल्द जोड़े जाएँगे">Social links coming soon</p>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 TRIDEVIX TECHNOLOGIES. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+const languageSelect = document.getElementById("language");
+
+function setLanguage(lang){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-" + lang + "]").forEach(element=>{
+    element.textContent = element.getAttribute("data-" + lang);
+  });
+  languageSelect.value = lang;
+  try{localStorage.setItem("tridevix-language",lang)}catch(e){}
+}
+
+languageSelect.addEventListener("change",()=>{
+  setLanguage(languageSelect.value);
+});
+
+try{
+  const savedLanguage = localStorage.getItem("tridevix-language");
+  if(savedLanguage && ["en","bn","hi"].includes(savedLanguage)){
+    setLanguage(savedLanguage);
+  }
+}catch(e){}
+
+document.getElementById("feedbackForm").addEventListener("submit",function(event){
+  event.preventDefault();
+  const name = document.getElementById("visitorName").value.trim();
+  const email = document.getElementById("visitorEmail").value.trim();
+  const message = document.getElementById("visitorMessage").value.trim();
+
+  const subject = encodeURIComponent("TRIDEVIX Website Feedback");
+  const body = encodeURIComponent(
+    "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message
+  );
+  window.location.href =
+    "mailto:halderraja7777@gmail.com?subject=" + subject + "&body=" + body;
+});
+</script>
+
 </body>
 </html>
