@@ -3,100 +3,240 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#09091d">
-<meta name="description" content="ASTRO GURU by TRIDEVIX Technologies">
+<meta name="theme-color" content="#100d29">
+<meta name="description" content="ASTRO GURU by TRIDEVIX Technologies — Vedic astrology, kundli, horoscope, palmistry and AI guidance.">
 <title>ASTRO GURU | TRIDEVIX Technologies</title>
 <style>
-:root{--bg:#09091d;--panel:#17172f;--purple:#a36aff;--blue:#20caff;--gold:#ffd477;--text:#f7f5ff;--muted:#c2bdd8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Arial,Helvetica,sans-serif}
-a{color:inherit;text-decoration:none}.container{width:min(1050px,92%);margin:auto}
-header{position:sticky;top:0;z-index:5;background:#09091deF;border-bottom:1px solid #ffffff20;backdrop-filter:blur(12px)}
-nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{font-weight:900;letter-spacing:1px}.brand span{color:var(--blue)}
-nav a{font-size:14px;color:var(--muted);margin-left:12px}
-.hero{text-align:center;padding:54px 0 34px}
-.logo{width:116px;height:116px;object-fit:contain;border-radius:24px;background:#fff;padding:5px}
-h1{font-size:clamp(32px,6vw,52px);line-height:1.15;margin:18px 0 8px}
-h1 span{color:var(--gold)}.lead{max-width:720px;margin:0 auto;color:var(--muted)}
-.btn{display:inline-block;margin:18px 8px 0;padding:11px 20px;border-radius:10px;background:linear-gradient(100deg,var(--purple),#6255d9);font-weight:700}
-section{padding:28px 0}.panel{background:var(--panel);border:1px solid #ffffff18;border-radius:18px;padding:24px;margin:16px 0}
-h2{margin:0 0 14px;color:var(--gold);font-size:25px}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.feature{background:#ffffff08;border:1px solid #ffffff12;padding:15px;border-radius:12px}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;align-items:start}
-.shot{background:#080817;border:1px solid #ffffff20;border-radius:14px;padding:8px;text-align:center}
-.shot img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;object-position:center;border-radius:9px}
-.small{color:var(--muted);font-size:14px}
-input,textarea{width:100%;margin:6px 0 14px;padding:12px;border-radius:9px;border:1px solid #ffffff30;background:#0d0d22;color:white}
-textarea{min-height:120px;resize:vertical}button{border:0;border-radius:9px;padding:12px 20px;background:var(--blue);color:#07101a;font-weight:800;font-size:15px}
-footer{text-align:center;color:var(--muted);padding:28px 0 40px}
+:root{
+ --night:#09091d;--night2:#14102f;--panel:rgba(29,25,62,.78);
+ --gold:#f1d28b;--gold2:#b88b4d;--cream:#fff9ed;--muted:#c9c1dc;
+ --line:rgba(241,210,139,.25);--violet:#9c78ef;--cyan:#80d9ed;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;color:var(--cream);font:16px/1.72 system-ui,-apple-system,"Segoe UI",sans-serif;
+ background:radial-gradient(ellipse at 12% 8%,#302052 0,transparent 34%),
+ radial-gradient(ellipse at 88% 24%,#242052 0,transparent 34%),
+ linear-gradient(145deg,#080b20,#17112f 55%,#0c1930);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;inset:-15%;pointer-events:none;z-index:-1}
+body:before{opacity:.42;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#f1d28b 1px,transparent 1.5px);
+ background-size:95px 95px,157px 157px;background-position:0 0,43px 61px;animation:starDrift 70s linear infinite}
+body:after{background:radial-gradient(ellipse at 50% 50%,transparent 30%,rgba(5,5,18,.32) 100%);opacity:.8}
+@keyframes starDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-90px,65px,0)}}
+a{color:inherit}.wrap{width:min(1120px,92%);margin:auto}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;
+ padding:13px 0;border-bottom:1px solid var(--line);background:rgba(9,9,29,.86);backdrop-filter:blur(16px)}
+.brand{font-weight:900;letter-spacing:2px;color:var(--gold);text-decoration:none;white-space:nowrap}
+.back{color:var(--gold);text-decoration:none;border:1px solid var(--line);padding:7px 13px;border-radius:30px;font-size:.9rem}
+.lang{background:#211d45;color:var(--cream);border:1px solid var(--line);padding:9px 12px;border-radius:12px}
+.hero{position:relative;text-align:center;padding:72px 0 58px;overflow:hidden}
+.orbit{position:absolute;width:320px;height:320px;border:1px solid rgba(241,210,139,.24);border-radius:50%;
+ left:50%;top:38px;transform:translateX(-50%);box-shadow:0 0 0 25px rgba(241,210,139,.035),0 0 0 54px rgba(156,120,239,.035);
+ animation:orbitPulse 7s ease-in-out infinite;pointer-events:none}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(128,217,237,.18);border-radius:50%;inset:22px;transform:rotate(35deg) scaleX(.7)}
+.orbit:after{inset:48px;transform:rotate(-35deg) scaleX(.72)}
+@keyframes orbitPulse{0%,100%{opacity:.55;scale:1}50%{opacity:1;scale:1.045}}
+.logo-frame{position:relative;width:190px;height:190px;margin:0 auto 20px;border-radius:50%;overflow:hidden;
+ box-shadow:0 0 0 2px rgba(241,210,139,.75),0 0 35px rgba(241,210,139,.38),0 0 70px rgba(156,120,239,.2);background:#17132e}
+.hero-logo{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;transform:scale(1.13)}
+.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:.76rem}
+.hero h1{position:relative;font:clamp(2.6rem,8vw,5.2rem)/1.08 Georgia,serif;margin:8px 0;color:var(--gold);letter-spacing:2px;text-shadow:0 0 25px rgba(241,210,139,.18)}
+.hero p{max-width:740px;margin:18px auto;color:var(--muted);font-size:1.08rem}
+.actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:25px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:30px;padding:12px 23px;font-weight:750;
+ border:1px solid var(--gold);transition:transform .2s,filter .2s;cursor:pointer;font:inherit;font-weight:750}
+.btn.primary{background:linear-gradient(120deg,#f4dfa9,#bd914e);color:#211832;border:0;box-shadow:0 7px 24px rgba(189,145,78,.2)}
+.btn.secondary{color:var(--gold);background:rgba(255,255,255,.035)}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
+section{padding:38px 0}
+.section-head{text-align:center;margin-bottom:25px}
+.section-head .eyebrow{font-size:.72rem}
+.section-head h2{font:clamp(1.8rem,4vw,2.7rem) Georgia,serif;color:var(--gold);margin:5px 0}
+.section-head p{color:var(--muted);max-width:740px;margin:0 auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 18px 50px rgba(0,0,0,.2);backdrop-filter:blur(10px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.feature{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(47,39,86,.78),rgba(20,24,55,.82));transition:transform .25s,border-color .25s}
+.feature:hover{transform:translateY(-5px);border-color:rgba(241,210,139,.6)}
+.feature .symbol{font-size:1.8rem}.feature h3,.legal h3{color:var(--gold);margin:7px 0}.feature p,.legal p{color:var(--muted);margin:0}
+.screens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.shot{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(12,12,32,.8);display:flex;align-items:center;justify-content:center;padding:10px;min-width:0;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.shot a{display:block;width:100%;text-align:center}.shot img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;object-position:center;border-radius:10px}
+.ad-slot{border:1px dashed rgba(241,210,139,.35);border-radius:14px;padding:12px;text-align:center;color:#9e96b7;font-size:.76rem;letter-spacing:1px;margin:10px auto;max-width:900px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.dev-card{text-align:center;max-width:760px;margin:auto;padding:36px 24px}
+.dev-card .section-head{margin-bottom:14px}
+.dev-name{font:clamp(2.2rem,6vw,3.3rem) Georgia,serif;color:var(--gold);margin:8px 0 0;text-align:center;text-shadow:0 0 22px rgba(241,210,139,.2)}
+.dev-role{font-size:1.08rem;color:var(--muted);letter-spacing:1.2px;text-align:center}
+.version{display:inline-block;margin-top:18px;padding:7px 18px;border:1px solid var(--line);border-radius:30px;color:var(--gold);font-weight:750}
+.legal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.legal h3{margin-top:0}.accordion details{border-bottom:1px solid var(--line);padding:13px 0}
+.accordion summary{cursor:pointer;color:var(--gold);font-weight:700}.accordion p{color:var(--muted);margin-bottom:0}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+.field label{color:var(--gold);font-weight:650}
+.field input,.field textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#151331;color:var(--cream);font:inherit}
+.field textarea{min-height:135px;resize:vertical}.field input:focus,.field textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
+.form-note,.muted{color:var(--muted);font-size:.9rem}.support-email{color:var(--gold);font-weight:750;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:28px 0 42px;text-align:center;color:var(--muted)}
+footer a{color:var(--gold);text-decoration:none}.footer-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:12px}
+.modal{display:none;position:fixed;inset:0;background:rgba(4,5,18,.82);z-index:30;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}.modal-card{max-width:520px;width:100%;background:#211d45;border:1px solid var(--gold);border-radius:20px;padding:25px}
+.modal-card h3{color:var(--gold);margin-top:0}.modal-card p{color:var(--muted)}.close{float:right;background:transparent;color:var(--cream);border:0;font-size:1.5rem;cursor:pointer}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.screens{grid-template-columns:1fr 1fr}.shot:last-child{grid-column:1/-1}.legal-grid,.split{grid-template-columns:1fr}.hero{padding-top:52px}.orbit{width:270px;height:270px}}
+@media(max-width:460px){.grid,.screens,.field-grid{grid-template-columns:1fr}.shot:last-child{grid-column:auto}.topbar{flex-wrap:wrap}.logo-frame{width:184px;height:184px}.field.full{grid-column:auto}.panel{padding:19px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="container"><nav>
-<a class="brand" href="index.html">TRIDEVIX <span>TECHNOLOGIES</span></a>
-<div><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#support">Support</a></div>
-</nav></div></header>
-<main class="container">
-<div class="hero">
-<img class="logo" src="astro-guru-round-512.png" alt="ASTRO GURU app logo">
-<h1><span>ASTRO GURU</span></h1>
-<p class="lead">Vedic Astrology, Kundli, Horoscope, Palmistry and AI Guidance — আপনার জ্যোতিষ-সংক্রান্ত তথ্য ও নির্দেশনার একটি ডিজিটাল সহায়ক।</p>
-<a class="btn" href="https://astroguru-jyotishi.lovable.app" target="_blank" rel="noopener">Open ASTRO GURU</a>
-<a class="btn" href="index.html">Back to TRIDEVIX</a>
-</div>
-<section id="features" class="panel">
-<h2>App Features</h2>
-<div class="features">
-<div class="feature"><b>Vedic Astrology</b><div class="small">বৈদিক জ্যোতিষ সংক্রান্ত তথ্য ও নির্দেশনা।</div></div>
-<div class="feature"><b>Kundli & Horoscope</b><div class="small">কুণ্ডলী ও রাশিফল সম্পর্কিত সুবিধা।</div></div>
-<div class="feature"><b>Palmistry</b><div class="small">হস্তরেখা বিষয়ে সাধারণ তথ্য।</div></div>
-<div class="feature"><b>AI Guidance</b><div class="small">AI-ভিত্তিক জ্যোতিষ সহায়তা।</div></div>
-</div>
+<header class="wrap topbar">
+ <a class="back" href="index.html" data-i18n="back">← TRIDEVIX-এ ফিরে যান</a>
+ <div class="brand">TRIDEVIX ✦</div>
+ <select class="lang" id="language" aria-label="Select language">
+  <option value="bn">বাংলা</option><option value="en">English</option><option value="hi">हिन्दी</option>
+ </select>
+</header>
+<main>
+<section class="hero wrap">
+ <div class="orbit"></div>
+ <div class="logo-frame"><img class="hero-logo" src="astro-guru-round-512.png" alt="ASTRO GURU logo"></div>
+ <div class="eyebrow" data-i18n="tag">জ্যোতিষ • জ্ঞান • আত্মঅন্বেষণ</div>
+ <h1>ASTRO GURU</h1>
+ <p data-i18n="intro">বৈদিক জ্যোতিষ, কুণ্ডলী, রাশিফল, হস্তরেখা এবং AI-ভিত্তিক নির্দেশনার এক অনন্য ডিজিটাল অভিজ্ঞতা। নিজের প্রশ্ন, সম্ভাবনা ও জীবনের পথ সম্পর্কে জানুন সহজ ভাষায়।</p>
+ <div class="actions">
+  <a class="btn primary" href="https://astroguru-jyotishi.lovable.app" target="_blank" rel="noopener" data-i18n="open">ASTRO GURU খুলুন</a>
+  <button class="btn secondary" id="installBtn" type="button" data-i18n="install">ASTRO GURU ইনস্টল করুন</button>
+ </div>
 </section>
-<section id="screenshots" class="panel">
-<h2>App Screenshots</h2>
-<div class="shots">
-<div class="shot"><img src="Astro.jpg" alt="ASTRO GURU screenshot 1"></div>
-<div class="shot"><img src="Astroo.jpg" alt="ASTRO GURU screenshot 2"></div>
-<div class="shot"><img src="Astrooo.jpg" alt="ASTRO GURU screenshot 3"></div>
-</div>
-<p class="small">ছবিগুলো সম্পূর্ণ দেখানোর জন্য crop করা হয়নি।</p>
+<div class="wrap"><div class="ad-slot" data-i18n="ad">বিজ্ঞাপনের স্থান</div></div>
+<section class="wrap">
+ <div class="section-head"><div class="eyebrow">DISCOVER ASTRO GURU</div><h2 data-i18n="whyTitle">আপনার জ্যোতিষ-যাত্রার সঙ্গী</h2><p data-i18n="whyText">প্রাচীন ভারতীয় জ্ঞানধারা ও আধুনিক প্রযুক্তির সমন্বয়ে তৈরি একটি সহজ, ব্যবহারবান্ধব অভিজ্ঞতা।</p></div>
+ <div class="grid">
+  <article class="feature"><div class="symbol">☸️</div><h3 data-i18n="f1t">বৈদিক জ্যোতিষ ও কুণ্ডলী</h3><p data-i18n="f1">জন্মতথ্যের ভিত্তিতে কুণ্ডলী ও জ্যোতিষ-সংক্রান্ত বিষয়গুলি বুঝতে সহায়তা পান। ব্যক্তিগত তথ্য দেওয়ার আগে অ্যাপের নির্দেশনা ও গোপনীয়তা নীতি পড়ুন।</p></article>
+  <article class="feature"><div class="symbol">🌙</div><h3 data-i18n="f2t">দৈনিক, মাসিক ও বার্ষিক রাশিফল</h3><p data-i18n="f2">দিন, মাস ও বছরের রাশিফল দেখে নিজের পরিকল্পনা ও আত্মপর্যালোচনার জন্য নতুন দৃষ্টিভঙ্গি পান।</p></article>
+  <article class="feature"><div class="symbol">🖐️</div><h3 data-i18n="f3t">হস্তরেখা</h3><p data-i18n="f3">হস্তরেখা-সম্পর্কিত প্রচলিত ব্যাখ্যা ও ধারণা সম্পর্কে জানুন—এগুলিকে নিশ্চিত ভবিষ্যদ্বাণী হিসেবে নেবেন না।</p></article>
+  <article class="feature"><div class="symbol">✨</div><h3 data-i18n="f4t">AI নির্দেশনা</h3><p data-i18n="f4">প্রশ্নের উত্তর খুঁজতে এবং বিভিন্ন বিষয় সহজভাবে বুঝতে AI-সহায়ক নির্দেশনা ব্যবহার করুন। AI-এর উত্তর ভুল বা অসম্পূর্ণ হতে পারে।</p></article>
+  <article class="feature"><div class="symbol">📿</div><h3 data-i18n="f5t">ভারতীয় পুরাণ ও ঐতিহ্য</h3><p data-i18n="f5">ভারতীয় পুরাণ, কাহিনি ও ঐতিহ্য নিয়ে বিস্তৃত কনটেন্ট যুক্ত করার পরিকল্পনা রয়েছে। এই বিভাগে নতুন বিষয় ধাপে ধাপে যোগ করা হবে।</p></article>
+  <article class="feature"><div class="symbol">▶️</div><h3 data-i18n="f6t">অ্যাপের মধ্যেই ভিডিও</h3><p data-i18n="f6">ASTRO GURU-এর মধ্যে উপলব্ধ ভিডিও সরাসরি অ্যাপেই দেখুন; ভিডিও দেখতে আলাদা করে YouTube-এ যাওয়ার প্রয়োজন নাও হতে পারে।</p></article>
+ </div>
 </section>
-<section class="panel">
-<h2>About the Developer</h2>
-<p><b>Raja Halder</b><br>Founder &amp; Developer</p>
-<p><b>Latest Release</b></p>
-<p class="small">Version information will be updated with the confirmed release details.</p>
+<section class="wrap" id="screenshots">
+ <div class="section-head"><div class="eyebrow">APP PREVIEW</div><h2 data-i18n="previewTitle">অ্যাপের এক ঝলক</h2><p data-i18n="previewText">নিচের তিনটি ছবিতে ASTRO GURU-এর বাস্তব অ্যাপ স্ক্রিনশট দেখানো হয়েছে। ছবির সম্পূর্ণ অংশ দেখতে ছবির ওপর চাপ দিয়ে খুলুন।</p></div>
+ <div class="screens">
+  <div class="shot"><a href="Astro.jpg" target="_blank" rel="noopener"><img src="Astro.jpg" alt="ASTRO GURU screenshot 1"></a></div>
+  <div class="shot"><a href="Astroo.jpg" target="_blank" rel="noopener"><img src="Astroo.jpg" alt="ASTRO GURU screenshot 2"></a></div>
+  <div class="shot"><a href="Astrooo.jpg" target="_blank" rel="noopener"><img src="Astrooo.jpg" alt="ASTRO GURU screenshot 3"></a></div>
+ </div>
+ <div class="actions"><a class="btn primary" href="https://astroguru-jyotishi.lovable.app" target="_blank" rel="noopener" data-i18n="open">ASTRO GURU খুলুন</a><button class="btn secondary" id="installBtn2" type="button" data-i18n="install">ASTRO GURU ইনস্টল করুন</button></div>
 </section>
-<section class="panel">
-<h2>Privacy Policy</h2><p class="small">ASTRO GURU ব্যবহার করার সময় ব্যক্তিগত তথ্য কীভাবে সংগ্রহ, ব্যবহার বা সংরক্ষণ করা হয়, তা অ্যাপের নিজস্ব Privacy Policy-তে দেখুন। সংবেদনশীল তথ্য শেয়ার করার আগে নীতিমালা পড়ে নিন।</p>
-<h2>Terms &amp; Disclaimer</h2><p class="small">অ্যাপের তথ্য সাধারণ জ্ঞান ও বিনোদনমূলক নির্দেশনার জন্য। গুরুত্বপূর্ণ ব্যক্তিগত, আর্থিক, চিকিৎসা বা আইনগত সিদ্ধান্তের একমাত্র ভিত্তি হিসেবে জ্যোতিষ-সংক্রান্ত তথ্য ব্যবহার করবেন না।</p>
-<h2>FAQ</h2><p><b>অ্যাপ কীভাবে খুলব?</b><br class="small">Open ASTRO GURU বাটনে চাপ দিন।</p>
-<p><b>সমস্যা হলে কী করব?</b><br>নিচের Contact Support ফর্ম ব্যবহার করুন।</p>
+<div class="wrap"><div class="ad-slot" data-i18n="ad">বিজ্ঞাপনের স্থান</div></div>
+<section class="wrap">
+ <div class="panel dev-card">
+  <div class="section-head"><div class="eyebrow">TRIDEVIX DEVELOPER IDENTITY</div><h2>About the Developer</h2></div>
+  <div class="dev-name">Raja Halder</div>
+  <div class="dev-role">Founder &amp; Developer</div>
+  <div class="version" data-i18n="latest">Latest Release</div>
+ </div>
 </section>
-<section id="support" class="panel">
-<h2>Contact Support</h2>
-<p>অ্যাপ ব্যবহার করতে সমস্যা হলে নিচের ফর্মটি পূরণ করুন। Submit করলে আপনার ইমেল অ্যাপে একটি বার্তা তৈরি হবে, যেটি আপনি পাঠাতে পারবেন।</p>
-<form id="supportForm">
-<label for="customerName">আপনার নাম</label><input id="customerName" required placeholder="আপনার নাম">
-<label for="customerEmail">আপনার ইমেল</label><input id="customerEmail" type="email" required placeholder="name@example.com">
-<label for="customerMessage">সমস্যার বিবরণ</label><textarea id="customerMessage" required placeholder="আপনার সমস্যাটি লিখুন"></textarea>
-<button type="submit">Send Support Request</button>
-</form>
-<p class="small">Email: <a href="mailto:halderraja7777@gmail.com">halderraja7777@gmail.com</a></p>
+<section class="wrap">
+ <div class="split">
+  <div><div class="eyebrow">TAKE IT WITH YOU</div><h2 style="font:2rem Georgia;color:var(--gold)" data-i18n="installTitle">মোবাইলের হোম স্ক্রিনে রাখুন</h2><p class="muted" data-i18n="installText">ASTRO GURU একটি ওয়েব অ্যাপ। আপনার ডিভাইস ও ব্রাউজার সমর্থন করলে Install বাটনে চাপ দিয়ে ইনস্টল করতে পারবেন। সমর্থন না থাকলে ব্রাউজারের মেনু থেকে Add to Home Screen নির্বাচন করুন।</p></div>
+  <div class="panel"><h2 data-i18n="supportTitle">Contact Support</h2><p data-i18n="supportText">অ্যাপ খুলতে সমস্যা, কোনো Error, ফিচার কাজ না করা বা অন্য কোনো সমস্যার জন্য সরাসরি যোগাযোগ করুন।</p><p><a class="support-email" href="mailto:halderraja7777@gmail.com">halderraja7777@gmail.com</a></p><a class="btn secondary" href="mailto:halderraja7777@gmail.com?subject=ASTRO%20GURU%20Support" data-i18n="emailUs">ইমেল করুন</a></div>
+ </div>
+</section>
+<section class="wrap" id="support-form">
+ <div class="section-head"><div class="eyebrow">WE ARE HERE TO HELP</div><h2 data-i18n="formTitle">Customer Support Form</h2><p data-i18n="formIntro">আপনার সমস্যাটি বিস্তারিত লিখে পাঠান। নাম, ইমেল ও বার্তা পূরণ করে Submit করুন।</p></div>
+ <div class="panel">
+  <form id="supportForm">
+   <div class="field-grid">
+    <div class="field"><label for="customer-name" data-i18n="nameLabel">Your Name / আপনার নাম</label><input id="customer-name" type="text" required maxlength="100" placeholder="আপনার নাম লিখুন"></div>
+    <div class="field"><label for="customer-email" data-i18n="emailLabel">Your Email / আপনার ইমেল</label><input id="customer-email" type="email" required maxlength="160" placeholder="আপনার ইমেল লিখুন"></div>
+    <div class="field full"><label for="customer-message" data-i18n="messageLabel">Your Message / আপনার সমস্যা বা মন্তব্য</label><textarea id="customer-message" required maxlength="5000" placeholder="আপনার সমস্যা বা মন্তব্য বিস্তারিত লিখুন..."></textarea></div>
+   </div>
+   <p class="form-note" data-i18n="formNote">Submit করলে আপনার ডিভাইসের ইমেল অ্যাপ খুলবে এবং বার্তাটি তৈরি হবে। পাঠানোর আগে আপনি সেটি দেখে Send চাপবেন।</p>
+   <button class="btn primary" type="submit" data-i18n="submit">Submit Support Request</button>
+  </form>
+ </div>
+</section>
+<section class="wrap">
+ <div class="section-head"><div class="eyebrow">IMPORTANT INFORMATION</div><h2 data-i18n="infoTitle">জেনে ব্যবহার করুন</h2></div>
+ <div class="legal-grid">
+  <article class="panel legal"><h3 data-i18n="privacyTitle">গোপনীয়তা নীতি</h3><p data-i18n="privacyText">এই পেজের Support Form আপনার ইমেল অ্যাপে একটি বার্তা তৈরি করে; আপনি নিজে Send না করা পর্যন্ত বার্তা পাঠানো হয় না। ASTRO GURU অ্যাপের নিজস্ব তথ্য-প্রক্রিয়াকরণ সম্পর্কে জানতে অ্যাপের Privacy Policy দেখুন।</p></article>
+  <article class="panel legal"><h3 data-i18n="termsTitle">ব্যবহারের শর্ত</h3><p data-i18n="termsText">ASTRO GURU তথ্য ও বিনোদনমূলক সহায়তার উদ্দেশ্যে দেওয়া হয়। অ্যাপের প্রাপ্যতা, ফিচার ও কনটেন্ট সময়ের সঙ্গে পরিবর্তিত হতে পারে। বেআইনি ব্যবহার, অপব্যবহার বা অন্যের অধিকার লঙ্ঘন করা যাবে না।</p></article>
+  <article class="panel legal"><h3 data-i18n="disclaimerTitle">জ্যোতিষ ও AI সংক্রান্ত সতর্কতা</h3><p data-i18n="disclaimerText">জ্যোতিষ, রাশিফল ও হস্তরেখার ব্যাখ্যা বিশ্বাস, ঐতিহ্য ও বিনোদনের বিষয়; এগুলি বৈজ্ঞানিকভাবে নিশ্চিত ভবিষ্যদ্বাণী নয়। AI-উৎপন্ন উত্তর ভুল, অসম্পূর্ণ বা পুরোনো হতে পারে। চিকিৎসা, আইন, অর্থ বা জীবনের গুরুত্বপূর্ণ সিদ্ধান্তে এগুলির ওপর একমাত্র নির্ভর করবেন না।</p></article>
+  <article class="panel legal"><h3 data-i18n="copyrightTitle">কপিরাইট নীতি</h3><p data-i18n="copyrightText">ASTRO GURU নাম, লোগো, সফটওয়্যার, লেখা, ছবি ও ভিডিও সংশ্লিষ্ট অধিকারধারীদের সম্পত্তি হতে পারে। অনুমতি ছাড়া কনটেন্ট কপি, পুনঃপ্রকাশ বা বাণিজ্যিকভাবে ব্যবহার করবেন না।</p></article>
+ </div>
+</section>
+<section class="wrap">
+ <div class="section-head"><div class="eyebrow">FAQ</div><h2 data-i18n="faqTitle">সাধারণ প্রশ্ন</h2></div>
+ <div class="panel accordion">
+  <details><summary data-i18n="q1">ASTRO GURU কি APK অ্যাপ?</summary><p data-i18n="a1">না, এটি একটি ওয়েব অ্যাপ। সমর্থিত ডিভাইস ও ব্রাউজারে হোম স্ক্রিনে যোগ বা ইনস্টল করা যেতে পারে।</p></details>
+  <details><summary data-i18n="q2">কীভাবে ব্যবহার শুরু করব?</summary><p data-i18n="a2">Open ASTRO GURU বাটনে চাপ দিন। অ্যাপ খুললে সেখানে দেওয়া নির্দেশনা অনুসরণ করুন।</p></details>
+  <details><summary data-i18n="q3">কোন কোন ভাষা আছে?</summary><p data-i18n="a3">এই পরিচিতি পেজ বাংলা, English ও हिन्दी ভাষায় পড়া যাবে।</p></details>
+  <details><summary data-i18n="q4">সাপোর্ট কীভাবে পাব?</summary><p data-i18n="a4">এই পেজের Customer Support Form পূরণ করে আপনার ইমেল অ্যাপ থেকে বার্তা পাঠান।</p></details>
+ </div>
+</section>
+<section class="wrap">
+ <div class="panel" style="text-align:center">
+  <h2 style="font:2rem Georgia;color:var(--gold)" data-i18n="feedbackTitle">আপনার মতামত আমাদের কাছে গুরুত্বপূর্ণ</h2>
+  <p class="muted" data-i18n="feedbackText">আপনার মতামত, ভুল তথ্য বা কপিরাইট-সংক্রান্ত অভিযোগ জানাতে Support Form ব্যবহার করুন।</p>
+  <div class="actions"><a class="btn primary" href="https://astroguru-jyotishi.lovable.app" target="_blank" rel="noopener" data-i18n="open">ASTRO GURU খুলুন</a><a class="btn secondary" href="#support-form" data-i18n="contact">Contact Support</a><a class="btn secondary" href="index.html" data-i18n="backShort">TRIDEVIX</a></div>
+ </div>
 </section>
 </main>
-<footer><div class="container">© TRIDEVIX Technologies · Raja Halder</div></footer>
+<footer><div class="wrap"><div class="brand">TRIDEVIX ✦ ASTRO GURU</div><div class="footer-links"><a href="index.html" data-i18n="backShort">TRIDEVIX</a><a href="#support-form" data-i18n="contact">Support</a><a href="#faq" data-i18n="faqTitle">FAQ</a></div><small>© <span id="year"></span> TRIDEVIX. <span data-i18n="rights">সর্বস্বত্ব সংরক্ষিত।</span></small></div></footer>
+<div class="modal" id="installHelp" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+ <div class="modal-card"><button class="close" id="closeHelp" aria-label="Close">×</button><h3 id="helpTitle" data-i18n="helpTitle">হোম স্ক্রিনে যোগ করার নিয়ম</h3><p data-i18n="androidHelp">Android / Chrome: ASTRO GURU খুলুন → উপরের ⋮ মেনু চাপুন → “Install app” অথবা “Add to Home screen” নির্বাচন করুন।</p><p data-i18n="iosHelp">iPhone / Safari: Share আইকনে চাপুন → “Add to Home Screen” নির্বাচন করুন → Add চাপুন।</p><a class="btn primary" href="https://astroguru-jyotishi.lovable.app" target="_blank" rel="noopener" data-i18n="open">ASTRO GURU খুলুন</a></div>
+</div>
 <script>
-document.getElementById('supportForm').addEventListener('submit',function(e){
+const translations={
+bn:{
+back:"← TRIDEVIX-এ ফিরে যান",backShort:"TRIDEVIX",tag:"জ্যোতিষ • জ্ঞান • আত্মঅন্বেষণ",intro:"বৈদিক জ্যোতিষ, কুণ্ডলী, রাশিফল, হস্তরেখা এবং AI-ভিত্তিক নির্দেশনার এক অনন্য ডিজিটাল অভিজ্ঞতা। নিজের প্রশ্ন, সম্ভাবনা ও জীবনের পথ সম্পর্কে জানুন সহজ ভাষায়।",open:"ASTRO GURU খুলুন",install:"ASTRO GURU ইনস্টল করুন",ad:"বিজ্ঞাপনের স্থান",whyTitle:"আপনার জ্যোতিষ-যাত্রার সঙ্গী",whyText:"প্রাচীন ভারতীয় জ্ঞানধারা ও আধুনিক প্রযুক্তির সমন্বয়ে তৈরি একটি সহজ, ব্যবহারবান্ধব অভিজ্ঞতা।",
+f1t:"বৈদিক জ্যোতিষ ও কুণ্ডলী",f1:"জন্মতথ্যের ভিত্তিতে কুণ্ডলী ও জ্যোতিষ-সংক্রান্ত বিষয়গুলি বুঝতে সহায়তা পান। ব্যক্তিগত তথ্য দেওয়ার আগে অ্যাপের নির্দেশনা ও গোপনীয়তা নীতি পড়ুন।",f2t:"দৈনিক, মাসিক ও বার্ষিক রাশিফল",f2:"দিন, মাস ও বছরের রাশিফল দেখে নিজের পরিকল্পনা ও আত্মপর্যালোচনার জন্য নতুন দৃষ্টিভঙ্গি পান।",f3t:"হস্তরেখা",f3:"হস্তরেখা-সম্পর্কিত প্রচলিত ব্যাখ্যা ও ধারণা সম্পর্কে জানুন—এগুলিকে নিশ্চিত ভবিষ্যদ্বাণী হিসেবে নেবেন না।",f4t:"AI নির্দেশনা",f4:"প্রশ্নের উত্তর খুঁজতে এবং বিভিন্ন বিষয় সহজভাবে বুঝতে AI-সহায়ক নির্দেশনা ব্যবহার করুন। AI-এর উত্তর ভুল বা অসম্পূর্ণ হতে পারে。",f5t:"ভারতীয় পুরাণ ও ঐতিহ্য",f5:"ভারতীয় পুরাণ, কাহিনি ও ঐতিহ্য নিয়ে বিস্তৃত কনটেন্ট যুক্ত করার পরিকল্পনা রয়েছে।",f6t:"অ্যাপের মধ্যেই ভিডিও",f6:"ASTRO GURU-এর মধ্যে উপলব্ধ ভিডিও সরাসরি অ্যাপেই দেখুন।",
+previewTitle:"অ্যাপের এক ঝলক",previewText:"নিচের তিনটি ছবিতে ASTRO GURU-এর বাস্তব অ্যাপ স্ক্রিনশট দেখানো হয়েছে। ছবির সম্পূর্ণ অংশ দেখতে ছবির ওপর চাপ দিয়ে খুলুন।",latest:"Latest Release",installTitle:"মোবাইলের হোম স্ক্রিনে রাখুন",installText:"ASTRO GURU একটি ওয়েব অ্যাপ। আপনার ডিভাইস ও ব্রাউজার সমর্থন করলে Install বাটনে চাপ দিয়ে ইনস্টল করতে পারবেন। সমর্থন না থাকলে ব্রাউজারের মেনু থেকে Add to Home Screen নির্বাচন করুন।",supportTitle:"Contact Support",supportText:"অ্যাপ খুলতে সমস্যা, কোনো Error, ফিচার কাজ না করা বা অন্য কোনো সমস্যার জন্য সরাসরি যোগাযোগ করুন।",emailUs:"ইমেল করুন",formTitle:"Customer Support Form",formIntro:"আপনার সমস্যাটি বিস্তারিত লিখে পাঠান। নাম, ইমেল ও বার্তা পূরণ করে Submit করুন।",nameLabel:"আপনার নাম",emailLabel:"আপনার ইমেল",messageLabel:"আপনার সমস্যা বা মন্তব্য",formNote:"Submit করলে আপনার ডিভাইসের ইমেল অ্যাপ খুলবে এবং বার্তাটি তৈরি হবে। পাঠানোর আগে আপনি সেটি দেখে Send চাপবেন।",submit:"সাপোর্ট অনুরোধ পাঠান",infoTitle:"জেনে ব্যবহার করুন",privacyTitle:"গোপনীয়তা নীতি",privacyText:"এই পেজের Support Form আপনার ইমেল অ্যাপে একটি বার্তা তৈরি করে; আপনি নিজে Send না করা পর্যন্ত বার্তা পাঠানো হয় না। ASTRO GURU অ্যাপের নিজস্ব তথ্য-প্রক্রিয়াকরণ সম্পর্কে জানতে অ্যাপের Privacy Policy দেখুন।",termsTitle:"ব্যবহারের শর্ত",termsText:"ASTRO GURU তথ্য ও বিনোদনমূলক সহায়তার উদ্দেশ্যে দেওয়া হয়। অ্যাপের প্রাপ্যতা, ফিচার ও কনটেন্ট সময়ের সঙ্গে পরিবর্তিত হতে পারে। বেআইনি ব্যবহার বা অন্যের অধিকার লঙ্ঘন করা যাবে না।",disclaimerTitle:"জ্যোতিষ ও AI সংক্রান্ত সতর্কতা",disclaimerText:"জ্যোতিষ, রাশিফল ও হস্তরেখার ব্যাখ্যা বিশ্বাস, ঐতিহ্য ও বিনোদনের বিষয়; এগুলি বৈজ্ঞানিকভাবে নিশ্চিত ভবিষ্যদ্বাণী নয়। AI-উৎপন্ন উত্তর ভুল বা অসম্পূর্ণ হতে পারে। গুরুত্বপূর্ণ সিদ্ধান্তে এগুলির ওপর একমাত্র নির্ভর করবেন না।",copyrightTitle:"কপিরাইট নীতি",copyrightText:"ASTRO GURU নাম, লোগো, সফটওয়্যার, লেখা, ছবি ও ভিডিও সংশ্লিষ্ট অধিকারধারীদের সম্পত্তি হতে পারে। অনুমতি ছাড়া কনটেন্ট কপি বা পুনঃপ্রকাশ করবেন না।",faqTitle:"সাধারণ প্রশ্ন",q1:"ASTRO GURU কি APK অ্যাপ?",a1:"না, এটি একটি ওয়েব অ্যাপ। সমর্থিত ডিভাইস ও ব্রাউজারে হোম স্ক্রিনে যোগ বা ইনস্টল করা যেতে পারে।",q2:"কীভাবে ব্যবহার শুরু করব?",a2:"ASTRO GURU খুলুন বাটনে চাপ দিন এবং অ্যাপের নির্দেশনা অনুসরণ করুন।",q3:"কোন কোন ভাষা আছে?",a3:"এই পরিচিতি পেজ বাংলা, English ও हिन्दी ভাষায় পড়া যাবে।",q4:"সাপোর্ট কীভাবে পাব?",a4:"এই পেজের Customer Support Form পূরণ করে আপনার ইমেল অ্যাপ থেকে বার্তা পাঠান।",feedbackTitle:"আপনার মতামত আমাদের কাছে গুরুত্বপূর্ণ",feedbackText:"আপনার মতামত, ভুল তথ্য বা কপিরাইট-সংক্রান্ত অভিযোগ জানাতে Support Form ব্যবহার করুন।",contact:"Contact Support",rights:"সর্বস্বত্ব সংরক্ষিত।",helpTitle:"হোম স্ক্রিনে যোগ করার নিয়ম",androidHelp:"Android / Chrome: ASTRO GURU খুলুন → উপরের ⋮ মেনু চাপুন → Install app অথবা Add to Home screen নির্বাচন করুন।",iosHelp:"iPhone / Safari: Share আইকনে চাপুন → Add to Home Screen নির্বাচন করুন → Add চাপুন।"
+},
+en:{
+back:"← Back to TRIDEVIX",backShort:"TRIDEVIX",tag:"ASTROLOGY • WISDOM • SELF-DISCOVERY",intro:"Explore Vedic astrology, kundli, horoscopes, palmistry and AI-assisted guidance in one digital experience. Discover perspectives on your questions and life journey.",open:"Open ASTRO GURU",install:"Install ASTRO GURU",ad:"ADVERTISEMENT SPACE",whyTitle:"A companion for your astrology journey",whyText:"An approachable experience bringing traditional Indian knowledge themes together with modern technology.",
+f1t:"Vedic Astrology & Kundli",f1:"Explore kundli and astrology-related topics based on birth details. Review the app instructions and privacy policy before entering personal information.",f2t:"Daily, Monthly & Yearly Horoscope",f2:"Explore horoscope readings for different time periods as a prompt for reflection and personal planning.",f3t:"Palmistry",f3:"Learn about traditional palmistry interpretations. Treat them as cultural or reflective material, not certain predictions.",f4t:"AI Guidance",f4:"Use AI-assisted guidance to explore questions and understand topics. AI responses may be inaccurate or incomplete.",f5t:"Indian Mythology & Heritage",f5:"A broader collection of Indian mythology, stories and heritage content is planned.",f6t:"Videos Inside the App",f6:"Watch videos available within ASTRO GURU directly in the app.",
+previewTitle:"A glimpse inside the app",previewText:"These three images show ASTRO GURU app screenshots. Tap an image to view it in full.",latest:"Latest Release",installTitle:"Add it to your phone's home screen",installText:"ASTRO GURU is a web app. If your device and browser support installation, use the Install button. Otherwise choose Add to Home Screen from your browser menu.",supportTitle:"Contact Support",supportText:"Contact the developer if the app will not open, a feature is not working, or you encounter another issue.",emailUs:"Email us",formTitle:"Customer Support Form",formIntro:"Describe the issue. Enter your name, email and message, then submit.",nameLabel:"Your Name",emailLabel:"Your Email",messageLabel:"Your message or issue",formNote:"Submitting opens your device's email app with a prepared message. Review it and press Send to email the developer.",submit:"Submit Support Request",infoTitle:"Important Information",privacyTitle:"Privacy Policy",privacyText:"The support form prepares a message in your email app; it is not sent until you press Send. Refer to the app's own Privacy Policy for information about its data practices.",termsTitle:"Terms & Conditions",termsText:"ASTRO GURU is provided for informational and entertainment assistance. Availability, features and content may change. Do not use the service unlawfully or violate others' rights.",disclaimerTitle:"Astrology & AI Disclaimer",disclaimerText:"Astrology, horoscopes and palmistry are matters of belief, tradition and entertainment, not scientifically certain predictions. AI responses may be inaccurate or incomplete. Do not rely on them alone for important decisions.",copyrightTitle:"Copyright Policy",copyrightText:"The ASTRO GURU name, logo, software, text, images and videos may belong to their respective rights holders. Do not copy or republish content without permission.",faqTitle:"Frequently Asked Questions",q1:"Is ASTRO GURU an APK app?",a1:"No. It is a web app that may be installed or added to the home screen on supported devices and browsers.",q2:"How do I get started?",a2:"Press Open ASTRO GURU and follow the instructions in the app.",q3:"Which languages are available?",a3:"This information page is available in Bengali, English and Hindi.",q4:"How can I get support?",a4:"Complete the Customer Support Form and send the prepared message from your email app.",feedbackTitle:"Your feedback matters",feedbackText:"Use the Support Form to share feedback, report incorrect information or raise copyright concerns.",contact:"Contact Support",rights:"All rights reserved.",helpTitle:"How to add to your home screen",androidHelp:"Android / Chrome: Open ASTRO GURU → tap the ⋮ menu → choose Install app or Add to Home screen.",iosHelp:"iPhone / Safari: Tap Share → choose Add to Home Screen → tap Add."
+},
+hi:{
+back:"← TRIDEVIX पर वापस जाएँ",backShort:"TRIDEVIX",tag:"ज्योतिष • ज्ञान • आत्म-खोज",intro:"वैदिक ज्योतिष, कुंडली, राशिफल, हस्तरेखा और AI सहायता का एक डिजिटल अनुभव। अपने सवालों और जीवन-यात्रा पर सरल भाषा में नए दृष्टिकोण जानें।",open:"ASTRO GURU खोलें",install:"ASTRO GURU इंस्टॉल करें",ad:"विज्ञापन स्थान",whyTitle:"आपकी ज्योतिष यात्रा का साथी",whyText:"पारंपरिक भारतीय ज्ञान और आधुनिक तकनीक का सरल अनुभव।",
+f1t:"वैदिक ज्योतिष और कुंडली",f1:"जन्म विवरण के आधार पर कुंडली और ज्योतिष विषयों को समझें। व्यक्तिगत जानकारी देने से पहले ऐप की गोपनीयता नीति पढ़ें।",f2t:"दैनिक, मासिक और वार्षिक राशिफल",f2:"अलग-अलग समय के राशिफल से आत्मचिंतन और योजना के लिए दृष्टिकोण पाएँ।",f3t:"हस्तरेखा",f3:"हस्तरेखा की पारंपरिक व्याख्याएँ जानें। इन्हें निश्चित भविष्यवाणी न मानें।",f4t:"AI मार्गदर्शन",f4:"सवालों को समझने के लिए AI सहायता लें। AI के उत्तर गलत या अधूरे हो सकते हैं।",f5t:"भारतीय पौराणिक कथाएँ",f5:"भारतीय पौराणिक कथाओं और विरासत की विस्तृत सामग्री जोड़ने की योजना है।",f6t:"ऐप के अंदर वीडियो",f6:"ASTRO GURU में उपलब्ध वीडियो सीधे ऐप में देखें।",
+previewTitle:"ऐप की एक झलक",previewText:"इन तीन तस्वीरों में ASTRO GURU के स्क्रीनशॉट हैं। पूरी तस्वीर देखने के लिए उस पर टैप करें।",latest:"Latest Release",installTitle:"अपने मोबाइल की होम स्क्रीन पर जोड़ें",installText:"ASTRO GURU एक वेब ऐप है। आपका डिवाइस समर्थन करे तो Install दबाएँ, अन्यथा ब्राउज़र मेनू से Add to Home Screen चुनें।",supportTitle:"Contact Support",supportText:"ऐप न खुलने, फीचर काम न करने या किसी अन्य समस्या पर डेवलपर से संपर्क करें।",emailUs:"ईमेल करें",formTitle:"Customer Support Form",formIntro:"अपनी समस्या लिखें। नाम, ईमेल और संदेश भरकर Submit करें।",nameLabel:"आपका नाम",emailLabel:"आपका ईमेल",messageLabel:"आपकी समस्या या संदेश",formNote:"Submit करने पर आपके डिवाइस का ईमेल ऐप तैयार संदेश के साथ खुलेगा। समीक्षा करके Send दबाएँ।",submit:"सपोर्ट अनुरोध भेजें",infoTitle:"महत्वपूर्ण जानकारी",privacyTitle:"गोपनीयता नीति",privacyText:"सपोर्ट फॉर्म आपके ईमेल ऐप में संदेश तैयार करता है; Send दबाने तक संदेश नहीं भेजा जाता। ऐप की डेटा नीति के लिए उसकी Privacy Policy देखें।",termsTitle:"उपयोग की शर्तें",termsText:"ASTRO GURU जानकारी और मनोरंजन के लिए है। उपलब्धता, फीचर और सामग्री बदल सकती है। गैरकानूनी उपयोग या दूसरों के अधिकारों का उल्लंघन न करें।",disclaimerTitle:"ज्योतिष और AI अस्वीकरण",disclaimerText:"ज्योतिष, राशिफल और हस्तरेखा विश्वास, परंपरा और मनोरंजन के विषय हैं; वे वैज्ञानिक रूप से निश्चित भविष्यवाणी नहीं हैं। महत्वपूर्ण निर्णयों के लिए केवल इन पर निर्भर न रहें।",copyrightTitle:"कॉपीराइट नीति",copyrightText:"ASTRO GURU का नाम, लोगो, सॉफ्टवेयर, लेख और चित्र संबंधित अधिकारधारकों के हो सकते हैं। अनुमति के बिना सामग्री कॉपी या प्रकाशित न करें।",faqTitle:"अक्सर पूछे जाने वाले प्रश्न",q1:"क्या ASTRO GURU APK ऐप है?",a1:"नहीं। यह वेब ऐप है, जिसे समर्थित डिवाइस और ब्राउज़र में होम स्क्रीन पर जोड़ा जा सकता है।",q2:"शुरुआत कैसे करें?",a2:"Open ASTRO GURU दबाएँ और ऐप के निर्देशों का पालन करें।",q3:"कौन-सी भाषाएँ उपलब्ध हैं?",a3:"यह जानकारी पेज বাংলা, English और हिन्दी में उपलब्ध है।",q4:"सपोर्ट कैसे मिलेगा?",a4:"Customer Support Form भरें और अपने ईमेल ऐप से संदेश भेजें।",feedbackTitle:"आपकी प्रतिक्रिया हमारे लिए महत्वपूर्ण है",feedbackText:"सुझाव, गलत जानकारी या कॉपीराइट शिकायत के लिए Support Form का उपयोग करें।",contact:"Contact Support",rights:"सर्वाधिकार सुरक्षित।",helpTitle:"होम स्क्रीन पर कैसे जोड़ें",androidHelp:"Android / Chrome: ASTRO GURU खोलें → ⋮ मेनू दबाएँ → Install app या Add to Home screen चुनें।",iosHelp:"iPhone / Safari: Share दबाएँ → Add to Home Screen चुनें → Add दबाएँ।"
+}
+};
+function setLanguage(lang){
+ const dict=translations[lang]||translations.bn;
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.getAttribute("data-i18n");if(dict[key])el.textContent=dict[key];
+ });
+ document.getElementById("language").value=lang;
+ try{localStorage.setItem("astroGuruPageLang",lang)}catch(e){}
+}
+const languageSelect=document.getElementById("language");
+languageSelect.addEventListener("change",()=>setLanguage(languageSelect.value));
+let saved="bn";try{saved=localStorage.getItem("astroGuruPageLang")||"bn"}catch(e){}
+setLanguage(saved);
+document.getElementById("year").textContent=new Date().getFullYear();
+let deferredPrompt=null;const modal=document.getElementById("installHelp");
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e});
+async function installOrHelp(){
+ if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}
+ else{modal.classList.add("show")}
+}
+document.getElementById("installBtn").addEventListener("click",installOrHelp);
+document.getElementById("installBtn2").addEventListener("click",installOrHelp);
+document.getElementById("closeHelp").addEventListener("click",()=>modal.classList.remove("show"));
+modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
+document.getElementById("supportForm").addEventListener("submit",e=>{
  e.preventDefault();
- const name=document.getElementById('customerName').value.trim();
- const email=document.getElementById('customerEmail').value.trim();
- const message=document.getElementById('customerMessage').value.trim();
- const subject=encodeURIComponent('ASTRO GURU Support Request');
- const body=encodeURIComponent('Name: '+name+'\\nEmail: '+email+'\\n\\nMessage:\\n'+message);
- window.location.href='mailto:halderraja7777@gmail.com?subject='+subject+'&body='+body;
+ const name=document.getElementById("customer-name").value.trim();
+ const email=document.getElementById("customer-email").value.trim();
+ const message=document.getElementById("customer-message").value.trim();
+ const subject=encodeURIComponent("ASTRO GURU Customer Support Request");
+ const body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\n\nMessage:\n"+message);
+ window.location.href="mailto:halderraja7777@gmail.com?subject="+subject+"&body="+body;
 });
 </script>
 </body>
