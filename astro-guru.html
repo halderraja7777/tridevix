@@ -104,10 +104,11 @@ footer a{color:var(--gold);text-decoration:none}.footer-links{display:flex;justi
  <div class="eyebrow" data-i18n="tag">জ্যোতিষ • জ্ঞান • আত্মঅন্বেষণ</div>
  <h1>ASTRO GURU</h1>
  <p data-i18n="intro">বৈদিক জ্যোতিষ, কুণ্ডলী, রাশিফল, হস্তরেখা এবং AI-ভিত্তিক নির্দেশনার এক অনন্য ডিজিটাল অভিজ্ঞতা। নিজের প্রশ্ন, সম্ভাবনা ও জীবনের পথ সম্পর্কে জানুন সহজ ভাষায়।</p>
- <div class="actions">
-  <a class="btn primary" href="https://astroguru-jyotishi.lovable.app" target="_blank" rel="noopener" data-i18n="open">ASTRO GURU খুলুন</a>
-  <button class="btn secondary" id="installBtn" type="button" data-i18n="install">ASTRO GURU ইনস্টল করুন</button>
- </div>
+<div class="actions">
+  <a class="btn primary" href="astroguru.apk" download>
+    <span data-i18n="download">Download APK</span>
+  </a>
+</div>
 </section>
 <section class="wrap">
  <div class="section-head"><div class="eyebrow">DISCOVER ASTRO GURU</div><h2 data-i18n="whyTitle">আপনার জ্যোতিষ-যাত্রার সঙ্গী</h2><p data-i18n="whyText">প্রাচীন ভারতীয় জ্ঞানধারা ও আধুনিক প্রযুক্তির সমন্বয়ে তৈরি একটি সহজ, ব্যবহারবান্ধব অভিজ্ঞতা।</p></div>
@@ -226,8 +227,8 @@ async function installOrHelp(){
  if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}
  else{modal.classList.add("show")}
 }
-document.getElementById("installBtn").addEventListener("click",installOrHelp);
-document.getElementById("installBtn2").addEventListener("click",installOrHelp);
+document.getElementById("installBtn")?.addEventListener("click",installOrHelp);
+document.getElementById("installBtn2")?.addEventListener("click",installOrHelp);
 document.getElementById("closeHelp").addEventListener("click",()=>modal.classList.remove("show"));
 modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
 document.getElementById("supportForm").addEventListener("submit",e=>{
